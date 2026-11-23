@@ -1,0 +1,91 @@
+ body {
+     background-color: rgb(0, 157, 255);
+     font-family: Arial, Helvetica, sans-serif;
+     margin: 0%;
+ }
+
+ header {
+     background-color: rgba(53, 73, 225, 0.728);
+     margin: 0%;
+     padding: 5px;
+     padding-bottom: 0%;
+ }
+
+ main {
+     background-color: rgb(181, 220, 255);
+     padding: 5px;
+     margin-left: 15%;
+     margin-right: 15%;
+
+ }
+
+
+ h1 {
+     font-family: Arial, Helvetica, sans-serif;
+     font-weight: bold;
+     font-style: italic;
+
+     color: rgb(0, 0, 0);
+     background-color: rgba(47, 7, 179, 0.353);
+
+     border-width: 3px;
+     border-style: solid;
+     border-color: black;
+
+     padding: 5px;
+     margin: 0%;
+
+     width: fit-content;
+ }
+
+ h2 {
+     font-weight: bold;
+     text-decoration-line: underline;
+ }
+
+ nav {
+     display: flex;
+     justify-content: center;
+     position: sticky;
+
+ }
+
+ nav>div {
+     background-color: blue;
+     padding: 5px;
+     border-radius: 5px;
+
+ }
+
+ nav>div>menu {
+     display: flex;
+     list-style-type: none;
+     gap: 5px;
+     margin: 0%;
+     padding: 0%;
+ }
+
+
+ .Classes {
+ }
+
+ .InsideClass {
+     margin-left: 10%;
+     width: fit-content;
+ }
+
+ .Variables {
+ }
+
+ .GlobalVariables {
+
+ }
+
+ .GenericFlex {
+     display: flex;
+     gap: 10px;
+ }
+
+ .GenericFlexNoGap {
+     display: flex;
+ }
