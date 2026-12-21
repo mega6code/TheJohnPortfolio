@@ -6,29 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TheJohnPortfolio</title>
     <link rel="stylesheet" href="thejohnportfolio-styles.css">
+    <script src="thejohnportfolio-script.js"></script>
 </head>
 
 <body>
 
     <header>
-        <h1 class="Logo">
+        <div class="Logo">
             <div class="Classes">
                 <div class="ClassHead">
                     <div class="ClassName">Caruana</div>
                     <div>{</div>
                 </div>
-                <div class="InsideClass">
-                    <div class="LikeSentence">
+                <div class="InsideClass" id="InsideClass_logo">
+                    <em class="LikeSentence">
                         <div class="ClassName">GameDev</div>
                         <div class="LikeText">
-                            <div class="VariableName">C#</div>
+                            <div class="VariableName">programmer</div>
                             <div>,</div>
                         </div>
                         <div class="LikeText">
-                            <div class="VariableName">C++</div>
+                            <div class="VariableName">designer</div>
                             <div>;</div>
                         </div>
-                    </div>           
+                    </em>
                 </div>
                 <div class="ClassFoot">
                     <div>}</div>
@@ -38,7 +39,7 @@
                     </div>
                 </div>
             </div>
-        </h1>
+        </div>
 
         <nav>
             <div>
@@ -52,32 +53,71 @@
                     <li>
                         <a href="about.html"><button>@About</button></a>
                     </li>
+                    <li>
+                        <a href="contact.html"><button>@Contact</button></a>
+                    </li>
                 </menu>
             </div>
         </nav>
     </header>
 
     <main>
-        <div class="Classes">
-            <h2 class="ClassHead">
-                <div class="ClassName">About</div>
-                <div>{</div>
-            </h2>
-            <div class="InsideClass">
-                <div class="LikeSentence">
-                    <p>/* 
-                        */</p>
+        <!-- /*
+                    HI,
+                    Welcome.
+                    This is my portfolio.
+                    Thank you for coming here.
+                    Please Enjoy.
+                    :O.
+                    */ -->
 
+        <div class="Classes">
+            <details open>
+                <summary class="CollapsableHead">
+                    <h1 class="ClassHead">
+                        <div class="ClassName">About</div>
+                        <div>{</div>
+                    </h1>
+                </summary>
+                <div class="InsideClass">
+                    <h2>
+                        Game Dev Inspiration
+                    </h2>
+                    <p>
+                        Ive always wanted to be a Game Developer ever since I was a kid,
+                        so doing this right now, is nothing but a dream.
+                    </p>
+                    <h2>
+                        Stance on AI
+                    </h2>
+                    <p>
+                        AI was supposed to be an incredibly tool and inavation of computer science,
+                         however
+                        the way its been implemented and transforming our world is nothing
+                        short than absolutely disgusting and irresponsible.
+                    </p>
+                    <h2>
+                        Bonus Info
+                    </h2>
+                    <p>
+                        -Born in 2001<br>
+                        -My team/studio: GBNG Studio | gbng.itch.io<br>
+                        -Likes coffee, tea, computer stuff and interacting with people.
+                        Preferably looking for a job with any of those.<br> 
+                        -Fav Game: Luigi's Mansion (Gamecube) <br>
+                    </p>
                 </div>
-                
-            </div>
-            <h2 class="ClassFoot">
+            </details>
+            <h1 class="ClassFoot">
                 <div>}</div>
                 <div>;</div>
-            </h2>
+            </h1>
         </div>
 
     </main>
+    <footer>
+        **THIS PORTFOLIO/WEBSITE WAS ENTIRELY MADE BY ME WITHOUT THE USE OR RELIANCE OF AI**
+    </footer>
 </body>
 
 </html>

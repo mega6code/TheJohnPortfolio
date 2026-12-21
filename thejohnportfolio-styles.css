@@ -1,26 +1,91 @@
+ /*
+    html elements
+ */
+
  body {
-     background-color: rgb(0, 157, 255);
-     font-family: Arial, Helvetica, sans-serif;
-     margin: 0%;
+     background-color: rgb(1, 1, 12);
+     font-family: monospace;
+     font-size: large;
+     margin: 0px;
  }
 
  header {
-     background-color: rgba(53, 73, 225, 0.728);
-     margin: 0%;
-     padding: 5px;
+     background-color: rgb(0, 15, 130);
+     margin: 1%;
+     margin-bottom: 0%;
+     padding: 1%;
      padding-bottom: 0%;
+     border-radius: 10px;
+     border-style: solid;
+     border-color: rgb(0, 0, 0);
+
+     border-color: rgba(47, 7, 179, 0.353);
  }
 
  main {
-     background-color: rgb(81, 97, 128);
-     font-size: large;
+     background-color: rgb(12, 22, 41);
      margin-left: 20%;
      margin-right: 20%;
      padding: 1%;
      padding-top: 5%;
+
+     min-height: 750px;
  }
 
+ footer {
+     background-color: rgb(20, 0, 98);
+     margin: 0px;
+ }
 
+ ul{
+    margin: 0px;
+    padding-top: 0px;
+ }
+ nav {
+     display: flex;
+     justify-content: center;
+     position: sticky;
+
+ }
+
+ nav>div {
+     background-color: rgb(0, 15, 130);
+     padding: 5px;
+     border-radius: 5px;
+     border-style: solid;
+     border-color: rgba(47, 7, 179, 0.353);
+
+ }
+
+ nav>div>menu {
+     display: flex;
+     list-style-type: none;
+     gap: 5px;
+     margin: 0%;
+     padding: 0%;
+ }
+
+ menu>li {
+    background-color: rgb(20, 0, 98);
+ }
+
+ h1,
+ h2 {
+     margin: 0px;
+ }
+
+ 
+
+
+
+ /*
+    My Classes & Stuff
+ */
+
+ .Functions{
+    color: yellow;
+ }
+ 
  .Logo {
      font-family: Arial, Helvetica, sans-serif;
      font-weight: bold;
@@ -43,58 +108,59 @@
 
      display: flex;
      flex-wrap: wrap;
-
-
- }
-
- nav {
-     display: flex;
-     justify-content: center;
-     position: sticky;
-
- }
-
- nav>div {
-     background-color: blue;
-     padding: 5px;
-     border-radius: 5px;
-
- }
-
- nav>div>menu {
-     display: flex;
-     list-style-type: none;
-     gap: 5px;
-     margin: 0%;
-     padding: 0%;
  }
 
  .Classes {
      color: rgb(218, 218, 218);
      display: flex;
      flex-direction: column;
-     flex-wrap: wrap;
  }
 
  .ClassName {
      color: rgb(83, 232, 45)
  }
 
- .InsideClass {
+ .CollapsableHead {
+     margin-top: 10px;
+     margin-bottom: 10px;
+     padding: 1%;
+
+     border-radius: 5px;
+     border-style: solid;
+     border-color: rgba(27, 49, 91, 0.461);
+     width: fit-content;
+     display: flex;
+ }
+
+ .CollapsableHead:hover {
+     background-color: rgba(87, 87, 87, 0.461);
+     cursor: pointer;
+ }
+
+ .CollapsableHead:active {
+     background-color: rgba(58, 107, 199, 0.461);
+ }
+
+ .ClassHead,
+ .ClassFoot {
+     padding: 1%;
+     width: fit-content;
+     display: flex;
+     gap: 10px;
+ }
+
+ .InsideClass {     
+     font-style: normal;
      font-size: 90%;
-     margin-left: 10%;
+     font-weight: 100;
+     margin-right: 15%;
+     margin-left: 15%;
+     margin-top: 1%;
+     margin-bottom: 1%;
 
      display: flex;
      flex-direction: column;
      flex-wrap: wrap;
- }
-
-
- .ClassHead,
- .ClassFoot {
-     display: flex;
-     flex-wrap: wrap;
-     gap: 10px;
  }
 
  .VariableName {
@@ -113,6 +179,135 @@
      flex-wrap: wrap;
  }
 
- #InsideClass_logo{
-    
+ .Comments {
+     color: green;
+ }
+
+ .ProjectList{
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+ }
+ .ProjectList>details>section {
+     border: 5px, rgba(0, 15, 130, 0.529), solid;
+     border-radius: 5px;
+     padding: 1%;
+ }
+
+ .ProjectList>details>summary {
+     margin: 0px;
+ }
+
+.ProjectLinks {
+     display: flex;
+     gap: 10px;
+     list-style-type: none;
+     margin: 0%;
+     padding: 0%;
+     max-height: 100%;
+ }
+
+ .ProjectLinksIconNode {
+     border: 3px, rgba(0, 4, 84, 0.66), solid;
+     display: flex;
+     justify-content: center;
+     background-color: rgba(0, 4, 84, 0.66);
+ }
+
+ .ProjectLinksIconImage {
+     max-width: 30px;
+     max-height: 100%;
+ }
+
+ .ProjectAttributes {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     grid-template-rows: 50% 50%;
+ }
+
+ .ProjectAttributes>div {
+     border: 5px, rgba(0, 15, 130, 0.529), solid;
+     font-size: 80%;
+     align-items: center;
+     padding: 5px;
+ }
+
+
+ .ProjectMediaGallery {
+     display: flex;
+     flex-wrap: wrap;
+     background-color: rgba(97, 97, 97, 0.453);
+     padding: 10px;
+     justify-content: space-evenly;
+     gap: 15px;
+
+ }
+
+ .ProjectMediaGallery>picture {
+     max-width: 40%;
+     max-height: 15%;
+ }
+
+ .ProjectImages {
+     border: 3px,rgba(10, 10, 10, 0.529), dashed;
+     border-radius: 5px;
+     width: 100%;
+     height: 100%;
+ }
+
+ .InsideVariable{
+    margin-left: 5%;
+ }
+
+ .InsideVariable>p{
+    font-weight: bold;
+ }
+
+ /*
+    IDs
+ */
+
+ #InsideClass_logo {
+     font-size: 60%;
+
+ }
+
+ #aceOfSpells>section {
+     background-color: rgb(93, 0, 93);
+
+ }
+
+ #aceOfSpells>summary:hover {
+     background-color: purple;
+
+ }
+
+ #YNOI>section {
+     background-color: rgb(53, 53, 53);
+
+ }
+
+ #YNOI>section>.ProjectAttributes>div {
+     border-color: rgba(10, 10, 10, 0.529);
+
+ }
+
+ #YNOI>summary:hover {
+     background-color: rgb(65, 65, 65);
+
+ }
+
+ #emberborn>section {
+     background-color: rgb(89, 9, 9);
+
+ }
+
+ #emberborn>section>.ProjectAttributes>div {
+     border-color: rgba(31, 31, 31, 0.529);
+
+ }
+
+ #emberborn>summary:hover {
+     background-color: rgb(192, 55, 55);
+
  }

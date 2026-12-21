@@ -6,29 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TheJohnPortfolio</title>
     <link rel="stylesheet" href="thejohnportfolio-styles.css">
+    <script src="thejohnportfolio-script.js"></script>
 </head>
 
 <body>
 
     <header>
-        <h1 class="Logo">
+        <div class="Logo">
             <div class="Classes">
                 <div class="ClassHead">
                     <div class="ClassName">Caruana</div>
                     <div>{</div>
                 </div>
-                <div class="InsideClass">
-                    <div class="LikeSentence">
+                <div class="InsideClass" id="InsideClass_logo">
+                    <em class="LikeSentence">
                         <div class="ClassName">GameDev</div>
                         <div class="LikeText">
-                            <div class="VariableName">C#</div>
+                            <div class="VariableName">programmer</div>
                             <div>,</div>
                         </div>
                         <div class="LikeText">
-                            <div class="VariableName">C++</div>
+                            <div class="VariableName">designer</div>
                             <div>;</div>
                         </div>
-                    </div>           
+                    </em>
                 </div>
                 <div class="ClassFoot">
                     <div>}</div>
@@ -38,7 +39,7 @@
                     </div>
                 </div>
             </div>
-        </h1>
+        </div>
 
         <nav>
             <div>
@@ -52,32 +53,70 @@
                     <li>
                         <a href="about.html"><button>@About</button></a>
                     </li>
+                    <li>
+                        <a href="contact.html"><button>@Contact</button></a>
+                    </li>
+                    <li>
+                        <a href="skills.html"><button>@Skills</button></a>
+                    </li>
+                    <li>
+                        <a href="game.html"><button>@Game</button></a>
+                    </li>
                 </menu>
             </div>
         </nav>
     </header>
 
     <main>
-        <div class="Classes">
-            <h2 class="ClassHead">
-                <div class="ClassName">Main</div>
-                <div>{</div>
-            </h2>
-            <div class="InsideClass">
-                <div class="LikeSentence">
-                    <p>/* 
-                        */</p>
+        <!-- /*
+                    HI,
+                    Welcome.
+                    This is my portfolio.
+                    Thank you for coming here.
+                    Please Enjoy.
+                    :O.
+                    */ -->
 
+        <div class="Classes">
+            <details open>
+                <summary class="CollapsableHead">
+                    <h1 class="ClassHead">
+                        <div class="ClassName">Main</div>
+                        <div>{</div>
+                    </h1>
+                </summary>
+                <div class="InsideClass">
+                    <p class="Comments">
+                        /*<br>
+                        Hi! I'm a Game Developer aiming to make games that are fun to play,
+                        have a ethical development, and are well structured from the bottom up.<br>
+                        <br>
+                        || Top Strengths: C# | C++ | Bash | Software Architecture | Version Control Management ||<br>
+                        <br>
+                        --Currently a 3rd year Student at Collège LaSalle, Montréal--<br>
+                        <br>
+                        **Eager to gain more professional experience!**<br>
+                        <br>
+                        Thanks for giving my portfolio a look! :D<br>
+                        */
+                    </p>
+                    <div class="FunctionList">
+                        <h2 class="Functions">GetAboutInfo()</h2>
+                        <h2 class="Functions">GetProjectList()</h2>
+                        <h2 class="Functions">GetContactInfo()</h2>
+                    </div>
                 </div>
-                
-            </div>
-            <h2 class="ClassFoot">
+            </details>
+            <h1 class="ClassFoot">
                 <div>}</div>
                 <div>;</div>
-            </h2>
+            </h1>
         </div>
 
     </main>
+    <footer>
+        **THIS PORTFOLIO/WEBSITE WAS ENTIRELY MADE BY ME WITHOUT THE USE OR RELIANCE OF AI**
+    </footer>
 </body>
 
 </html>

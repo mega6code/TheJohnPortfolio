@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>SUPER AWESOME SNAKE BATTLE!!!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #000000;
+            color: #eee;
+            margin: 0;
+        }
+
+        header {
+            background-color: rgb(0, 0, 0);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 5px;
+            align-items: center;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+        }
+
+        h1 {
+            color: #ffd460;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #e43f5a;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+
+        /* The board is a grid of 15 columns; each cell is a div */
+        #board {
+            display: grid;
+            grid-template-columns: repeat(25, 1fr);
+            gap: 1px;
+            width: 100%;
+            /* max-width: 1200px;
+            max-height: 1200px; */
+            aspect-ratio: 1;
+            background: #111111;
+            border: 3px solid #ffffff;
+        }
+
+        .cell {
+            background: #111111;
+        }
+
+        #message {
+            min-height: 28px;
+            margin: 12px 0;
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffd460;
+        }
+    </style>
+    <!-- <script src="superawesomesnakebattle.js"></script> -->
+</head>
+
+<body>
+    <header>
+        <h1>--SUPER AWESOME SNAKE BATTLE--</h1>
+        <button id="startBtn">Start</button>
+    </header>
+    <main>
+        <div id="board">
+        </div>
+    </main>
+
+    <script>
+        class Player {
+            constructor(newrow, newcol, newdirection) {
+                this.row = newrow;
+                this.col = newcol;
+                this.direction = newdirection;
+            }
+        };
+        class Vector2 {
+            constructor(row, col) {
+                this.row = row;
+                this.col = col;
+            }
+        };
+        // ---------- Settings ----------
+        const SIZE = 25; // the board is 25 x 25
+
+        // ---------- Game state (the things that change during the game) ----------
+        let snakeOccupied = [];// all stepped on cells
+        let player1, player2;
+        let running = false; // true while a game is in progress
+        let paused = false;
+        let intervalHandler;
+
+        //constants
+        const player1Default = new Player(7, 5, new Vector2(0, -1));
+        const player2Default = new Player(7, 10, new Vector2(0, 1));
+        const cells = [];
+        console.log("end of constants");
+
+        // GET THE DIV
+        function cellAt(row, col) {
+            return cells[row * SIZE + col];
+        }
+
+        //PLAYER MOVEMENT
+        function movePlayer(player) {
+            increaseSnakeOccupied(player);
+
+            player.row += player.direction.row;
+            if (player.row < 0) {
+                player.row = SIZE - 1;
+            }
+            else if (player.row > SIZE - 1) {
+                player.row = 0;
+            }
+
+            player.col += player.direction.col;
+            if (player.col < 0) {
+                player.col = SIZE - 1;
+            }
+            else if (player.col > SIZE - 1) {
+                player.col = 0;
+            }
+
+            console.log(player.row, player.col)
+        }
+
+        function updatePlayerDirection(player, rowChange, colChange) { // OnKeyPress         
+            player.direction.row = rowChange;
+            player.direction.col = colChange;
+        }
+
+        //SNAKETRACKING
+        function increaseSnakeOccupied(player) {
+            snakeOccupied.push(new Vector2(player.row, player.col));
+
+        }
+
+        function isPlayerOnSnakeOccupied(player) {
+            let playerOnSnek = false;
+
+            snakeOccupied.forEach(element => {
+                if (element.row === player.row && element.col === player.col) {
+                    console.log("PLAYER ON SNEK TRUE")
+                    playerOnSnek = true;
+                }
+            });
+
+            return playerOnSnek;
+        }
+
+        // PAUSE / RESUME 
+        function togglePause() {
+            if (!running) return; // nothing to pause
+
+            paused = !paused;
+            if (paused) {
+                clearInterval(intervalHandler);
+                message.textContent = "Paused";
+                pauseBtn.textContent = "Resume";
+            } else {
+                startDraw();
+                message.textContent = "";
+                pauseBtn.textContent = "Pause";
+            }
+        }
+
+        //DRAWWWW
+        function drawPlayers() {
+            cellAt(player1.row, player1.col).style.backgroundColor = "blue";
+            cellAt(player2.row, player2.col).style.backgroundColor = "red";
+        }
+
+        function startDraw() {
+
+            intervalHandler = setInterval(function () {
+
+                movePlayer(player1);
+                movePlayer(player2);
+
+                snakeOccupied.forEach(element => {
+                    cellAt(element.row, element.col).style.backgroundColor = "rgb(218, 218, 218)";
+                    // console.log(element.row, element.col)
+                });
+
+                drawPlayers();
+
+                //isgameover
+                switch (isGameOver()) {
+                    case 1:
+                        endGame(2);
+                        break;
+                    case 2:
+                        endGame(1)
+                        break;
+                }
+            }, 200)
+        }
+
+        function resetGame() {
+            player1 = player1Default;
+            player2 = player2Default;
+            snakeOccupied = [];
+            for (const cell of cells) cell.style.backgroundColor = "green";
+        }
+
+
+        // START/END the game
+        function startGame() { // stop the old timer if a game was running
+            resetGame();
+            running = true;
+            paused = false;
+            startDraw();
+        }
+
+        function isGameOver() {
+            if (isPlayerOnSnakeOccupied(player1)) {
+                console.log("PLAYER1LOSES")
+                return 1;
+            }
+            else if (isPlayerOnSnakeOccupied(player2)) {
+                console.log("PLAYER2LOSES")
+                return 2;
+            }
+            else {
+                console.log("NAAAAAAA")
+                return -1;
+            }
+        }
+
+        function endGame(winner) {
+            clearInterval(intervalHandler);
+            running = false;
+            alert("PLAYER " + winner + "WINS!!!!!!!!!!");
+        }
+
+        function setupGame() {
+            board = document.getElementById("board");
+            startBtn = document.getElementById("startBtn");
+
+
+            // ---------- Build the board: 15 x 15 = 225 div cells ----------
+            for (let i = 0; i < SIZE * SIZE; i++) {
+                const cell = document.createElement("div");
+                cell.className = "cell";
+                board.appendChild(cell);
+                cells.push(cell);
+                console.log("end of cell creations");
+            }
+            // ---------- Buttons ----------
+            startBtn.addEventListener("click", function () {
+                startBtn.blur(); // so the Space bar does not click the button again
+                startGame();
+            });
+
+            // ---------- Keyboard ----------
+            document.addEventListener("keydown", function (event) {
+                const key = event.key.toLowerCase();
+
+                // Space bar = pause / resume
+                if (event.code === "Space") {
+                    event.preventDefault();
+                    togglePause();
+                    return;
+                }
+
+                // Other keys only work while the game is running and not paused
+                if (!running || paused) return;
+
+                if (key === "w") updatePlayerDirection(player1, -1, 0);
+                if (key === "s") updatePlayerDirection(player1, 1, 0);
+                if (key === "a") updatePlayerDirection(player1, 0, -1);
+                if (key === "d") updatePlayerDirection(player1, 0, 1);
+
+                if (key === "arrowup") updatePlayerDirection(player2, -1, 0);
+                if (key === "arrowdown") updatePlayerDirection(player2, 1, 0);
+                if (key === "arrowleft") updatePlayerDirection(player2, 0, -1);
+                if (key === "arrowright") updatePlayerDirection(player2, 0, 1);
+
+                // Stop the arrow keys from scrolling the page
+                if (key.startsWith("arrow")) event.preventDefault();
+            });
+        }
+
+
+        //Main:
+        //
+        //
+        setupGame();
+
+    </script>
+</body>
+
+</html>

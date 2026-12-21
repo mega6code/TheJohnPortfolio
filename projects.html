@@ -6,29 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TheJohnPortfolio</title>
     <link rel="stylesheet" href="thejohnportfolio-styles.css">
+    <script src="thejohnportfolio-script.js"></script>
 </head>
 
 <body>
 
     <header>
-        <h1 class="Logo">
+        <div class="Logo">
             <div class="Classes">
                 <div class="ClassHead">
                     <div class="ClassName">Caruana</div>
                     <div>{</div>
                 </div>
-                <div class="InsideClass">
-                    <div class="LikeSentence">
+                <div class="InsideClass" id="InsideClass_logo">
+                    <em class="LikeSentence">
                         <div class="ClassName">GameDev</div>
                         <div class="LikeText">
-                            <div class="VariableName">C#</div>
+                            <div class="VariableName">programmer</div>
                             <div>,</div>
                         </div>
                         <div class="LikeText">
-                            <div class="VariableName">C++</div>
+                            <div class="VariableName">designer</div>
                             <div>;</div>
                         </div>
-                    </div>           
+                    </em>
                 </div>
                 <div class="ClassFoot">
                     <div>}</div>
@@ -38,13 +39,13 @@
                     </div>
                 </div>
             </div>
-        </h1>
+        </div>
 
         <nav>
             <div>
                 <menu>
                     <li>
-                        <a href="main-menu.html"><button>@Main</button></a>
+                        <a href="index.html"><button>@Main</button></a>
                     </li>
                     <li>
                         <a href="projects.html"><button>@Projects</button></a>
@@ -52,86 +53,309 @@
                     <li>
                         <a href="about.html"><button>@About</button></a>
                     </li>
+                    <li>
+                        <a href="contact.html"><button>@Contact</button></a>
+                    </li>
                 </menu>
             </div>
         </nav>
     </header>
 
     <main>
+        <!-- /*
+                    HI,
+                    Welcome.
+                    This is my portfolio.
+                    Thank you for coming here.
+                    Please Enjoy.
+                    :O.
+                    */ -->
+
         <div class="Classes">
-            <h2 class="ClassHead">
-                <div class="ClassName">Projects</div>
-                <div>{</div>
-            </h2>
-            <div class="InsideClass">
-                <div class="LikeSentence">
-                     <div>
-                <details>
-                    <summary>
-                        <div>
-                            <h2>
-                                Emberborn
-                            </h2>
-                        </div>
-                    </summary>
-                    <article>
+            <details open>
+                <summary class="CollapsableHead">
+                    <h1 class="ClassHead">
+                        <div class="ClassName">Projects</div>
+                        <div>{</div>
+                    </h1>
+                </summary>
+                <div class="InsideClass">
+                    <p class="Comments">
+                    </p>
+                    <div class="ProjectList">
+                        <details id="aceOfSpells">
+                            <summary class="CollapsableHead" onclick="ProjectHeadToggle(0)">
+                                <h2 class="VariableName">Ace of Spells</h2>
+                            </summary>
 
-                        <div>
-                            <h3>
-                                Links:
-                            </h3>
-                            <h3>
-                                <a href="https://gbng.itch.io/emberborn">itch.io</a>
-                                <a href="">GitHub</a>
-                            </h3>
-                        </div>
+                            <section>
+                                <div class="ProjectAttributes">
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">ProjectType</div>: <em>Game</em>
+                                    </div>
 
-                        <div>
-                            <h3>
-                                Genre:
-                            </h3>
-                            <h3>
-                                Puzzle, Platformer
-                            </h3>
-                        </div>
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">Links</div>:
+                                        <p>-- No Links Yet! --</p>
+                                    </div>
 
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">Genre</div>: <em>Card Brawler, Strategy</em>
+                                    </div>
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">OtherNotes</div>: <em>very wizard like</em>
+                                    </div>
+                                </div>
 
-                        <div>
-                            <h3>
-                                My Role:
-                            </h3>
-                            <h3>
-                                did stuff
-                            </h3>
-                        </div>
-                        <div>
-                            <h3>
-                                Summary:
-                            </h3>
-                            <h3>
-                                wdhaoiwadjoaijdwioajwoijdwaoijadwoijwaj
-                            </h3>
-                        </div>
+                                <div>
+                                    <h3>
+                                        ::Summary
+                                    </h3>
+                                    <p class="Comments">
+                                        /*<br>
+                                        this part is currently under construction, sorry!<br>
+                                        */
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3>
+                                        ::Role
+                                    </h3>
+                                    <p class="Comments">
+                                        /*<br>
+                                        this part is currently under construction, sorry!<br>
+                                        */
+                                    </p>
+                                </div>
+                            </section>
 
-                    </article>
-                </details>
-            </div>
+                        </details>
 
+                        <details id="YNOI">
+                            <summary class="CollapsableHead" onclick="ProjectHeadToggle(1)">
+                                <h2 class="VariableName">Your Next Objective</h2>
+                            </summary>
+
+                            <section>
+                                <div class="ProjectAttributes">
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">ProjectType</div>: <em>Game</em>
+                                    </div>
+
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">Links</div>:
+                                        <ul class="ProjectLinks">
+                                            <li class="ProjectLinksIconNode">
+                                                <a href="https://gbng.itch.io/your-next-objective">
+                                                    <img class="ProjectLinksIconImage" src="images/itchio.png"
+                                                        alt="itch.io icon">
+                                                </a>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">Genre</div>: <em>Text-Based, Choose-Your-Adventure,
+                                            HTML</em>
+                                    </div>
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">OtherNotes</div>: <em>super secret spy game, very secret,
+                                            very spy</em>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3>
+                                        ::Summary
+                                    </h3>
+                                    <p class="InsideVariable">
+                                        :An awesome text based HTML game that we made for GAMERella Game Jam 2026!
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3>
+                                        ::Role
+                                    </h3>
+                                    <div class="InsideVariable">
+                                        <p>
+                                            :|Programmer|<br>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                Gameplay Logic
+                                            </li>
+                                            <li>
+                                                Game Architecture
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3>
+                                        ::Gallery
+                                    </h3>
+                                    <div class="ProjectMediaGallery">
+                                        <picture>
+                                            <a href="images/YNOI logo.jpg">
+                                                <img class="ProjectImages" src="images/YNOI logo.jpg"
+                                                    alt="Your Next Objective logo">
+                                            </a>
+                                        </picture>
+                                        <picture>
+                                            <a href="images/YNOI_pic_1.png">
+
+                                                <img class="ProjectImages" src="images/YNOI_pic_1.png"
+                                                    alt="Your Next Objective picture">
+                                            </a>
+                                        </picture>
+                                        <picture>
+                                            <a href="images/YNOI_pic_2.png">
+                                                <img class="ProjectImages" src="images/YNOI_pic_2.png"
+                                                    alt="Your Next Objective picture">
+                                            </a>
+                                        </picture>
+                                        <picture>
+                                            <a href="images/YNOI_pic_3.png">
+                                                <img class="ProjectImages" src="images/YNOI_pic_3.png"
+                                                    alt="Your Next Objective picture">
+                                            </a>
+
+                                        </picture>
+                                    </div>
+                                </div>
+                            </section>
+
+                        </details>
+
+                        <details id="emberborn">
+                            <summary class="CollapsableHead" onclick="ProjectHeadToggle(2)">
+                                <h2 class="VariableName">Emberborn</h2>
+                            </summary>
+
+                            <section>
+                                <div class="ProjectAttributes">
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">ProjectType</div>: <em>Game</em>
+                                    </div>
+
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">Links</div>:
+                                        <ul class="ProjectLinks">
+                                            <li class="ProjectLinksIconNode">
+                                                <a href="https://github.com/mega6code/Emberborn">
+                                                    <img class="ProjectLinksIconImage" src="images/github.png"
+                                                        alt="github icon">
+                                                </a>
+                                            </li>
+                                            <li class="ProjectLinksIconNode">
+                                                <a href="https://gbng.itch.io/emberborn">
+                                                    <img class="ProjectLinksIconImage" src="images/itchio.png"
+                                                        alt="itch.io icon">
+                                                </a>
+                                            </li>
+                                            <li class="ProjectLinksIconNode">
+                                                <a href="https://youtu.be/QYVwGwv57mI?si=ypIOit17LVldbREu">
+                                                    <img class="ProjectLinksIconImage" src="images/youtube.png"
+                                                        alt="youtube icon">
+                                                </a>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">Genre</div>: <em>Puzzle, Platformer</em>
+                                    </div>
+                                    <div class="LikeSentence">
+                                        <div class="ClassName">OtherNotes</div>: <em>very cute dragon game, 10/10 dragon
+                                            cuteness</em>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3>
+                                        ::Summary
+                                    </h3>
+                                    <p class="InsideVariable">
+                                        :A 3D Puzzle/Platformer that my team (Team Emberborn) and I got to develop over
+                                        the course of our Winter 2026 semester.<br>
+                                        <br>
+                                        Its a game about a lost baby dragon trying to return to his family. Despite its
+                                        low poly esthetic and simple animation, it came out looking very pretty!<br>
+                                        <br>
+                                        Gameplay ranges from classic platformer mechanics (jumping, gliding, avoiding
+                                        obstacles) to puzzle solving elemental abilities (like freezing water,
+                                        creating ice cubes/towers, extinguishing fires, burning obstacles, etc.)
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3>
+                                        ::Role
+                                    </h3>
+                                    <div class="InsideVariable">
+                                        <p>
+                                            :|Lead Programmer, Version Control Manager|<br>
+                                        </p>
+                                        <br>
+                                        <ul>
+                                            <li>
+                                                Creating gameplay mechanics (ex: character abilities)
+                                            </li>
+                                            <li>
+                                                Maintaining the version control timeline (ex: correcting merge issues
+                                                from
+                                                branches)
+                                            </li>
+                                            <li>
+                                                Assisting in any difficult code related issues that team members
+                                                encountered.
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3>
+                                        ::Gallery
+                                    </h3>
+                                    <div class="ProjectMediaGallery">
+                                        <picture>
+                                            <a href="images/emberborn_2.png">
+                                                <img class="ProjectImages" src="images/emberborn_2.png"
+                                                    alt="Emberborn image">
+                                            </a>
+                                        </picture>
+                                        <picture>
+                                            <a href="images/emberborn_3.png">
+                                                <img class="ProjectImages" src="images/emberborn_3.png"
+                                                    alt="Emberborn image">
+                                            </a>
+                                        </picture>
+                                        <picture>
+                                            <a href="images/emberborn_4.png">
+                                                <img class="ProjectImages" src="images/emberborn_4.png"
+                                                    alt="Emberborn image">
+                                            </a>
+                                        </picture>
+                                    </div>
+                                </div>
+                            </section>
+
+                        </details>
+                        
+                    </div>
                 </div>
-                
-            </div>
-            <h2 class="ClassFoot">
+            </details>
+            <h1 class="ClassFoot">
                 <div>}</div>
                 <div>;</div>
-            </h2>
+            </h1>
         </div>
 
     </main>
+    <footer>
+        **THIS PORTFOLIO/WEBSITE WAS ENTIRELY MADE BY ME WITHOUT THE USE OR RELIANCE OF AI**
+    </footer>
 </body>
 
 </html>
-
-           
-        
-
-   
